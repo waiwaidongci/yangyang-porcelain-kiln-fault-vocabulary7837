@@ -20,3 +20,5 @@
 | 14 | `replay-reading-trace` | `changed`、`outcome` |
 | 15 | `resolve-repair-case` | `status`、`report` |
 | 16 | `review-reading-trace` | `review_sequence` |
+| 17 | `publication-coverage` | `window_count`、`total_weight_celsius`、`report` |
+| 18 | `publication-coverage`（`boundary_unit: F`） | 份额不变、华氏边界 |

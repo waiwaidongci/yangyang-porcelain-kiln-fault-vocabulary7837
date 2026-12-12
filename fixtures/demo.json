@@ -243,5 +243,32 @@
     "expect": {
       "review_sequence": 1
     }
+  },
+  {
+    "action": "publication-coverage",
+    "data": {
+      "scope": "outbuilding-kiln"
+    },
+    "expect": {
+      "generation": 2,
+      "window_count": 2,
+      "total_weight_celsius": "260",
+      "boundary_unit": "C",
+      "report": 1
+    }
+  },
+  {
+    "action": "publication-coverage",
+    "data": {
+      "scope": "outbuilding-kiln",
+      "boundary_unit": "F"
+    },
+    "expect": {
+      "generation": 2,
+      "window_count": 2,
+      "total_weight_celsius": "260",
+      "boundary_unit": "F",
+      "report": 2
+    }
   }
 ]

@@ -62,8 +62,16 @@ class ProjectionTests(unittest.TestCase):
             self.assertEqual(projection.view(db, 1), projection.view(db, 4))
 
     def test_edition_coverage_preserves_origin_after_head_moves(self):
-        self.put('counter-check', [self.sample['entries'][0]], 1)
+        from service.domain import coverage
+        extension = dict(self.sample['entries'][0], id='soak-upper-note', revision=1,
+                         first_c='1210', last_c='1300')
+        self.put('counter-check', [extension], 1)
         with self.app.storage.connection() as db:
-            report = projection.coverage_by_edition(db, {'scope': {'scope': 'outbuilding-kiln', 'term': 'white pepper', 'phase': 'soak', 'atmosphere': 'oxidation', 'temperature': '1050'}['scope']})
-        self.assertEqual(report['coverage'][0]['active_records'], len(self.sample['entries']) - 1)
-        self.assertEqual(report['coverage'][0]['edition'], self.sample['edition'])
+            report = coverage.report(db, {'scope': 'outbuilding-kiln'})
+        by_edition = {row['edition']: row for row in report['coverage']}
+        # The new head extends coverage with a disjoint zone; the zones already
+        # covered by the first edition keep their original provenance.
+        self.assertEqual(set(by_edition), {'intake-one', 'counter-check'})
+        self.assertEqual(by_edition['intake-one']['share_exact'], '260')
+        self.assertEqual(by_edition['counter-check']['share_exact'], '90')
+        self.assertEqual(report['total_weight_celsius'], '350')

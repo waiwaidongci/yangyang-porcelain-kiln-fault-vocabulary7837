@@ -45,7 +45,18 @@ class Storage:
 
     @staticmethod
     @contextmanager
-    def transaction(db):
+    def transaction(db, readonly=False):
+        if readonly:
+            # A deferred read runs on a WAL snapshot without taking the write
+            # lock, so concurrent read-only actions do not serialize.
+            db.execute("BEGIN")
+            try:
+                yield
+                db.commit()
+            except BaseException:
+                db.rollback()
+                raise
+            return
         # A single reservation avoids a deferred-reader upgrade race in WAL.
         db.execute("BEGIN IMMEDIATE")
         try:

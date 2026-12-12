@@ -1,5 +1,5 @@
 """Expose publication, integrity checking, and contextual reading-room actions."""
-from . import intake, locator, projection, semantics, verify
+from . import coverage, intake, locator, projection, semantics, verify
 
 
 def configure(db):
@@ -7,6 +7,7 @@ def configure(db):
     projection.setup(db)
     verify.setup(db)
     locator.setup(db)
+    coverage.setup(db)
 
 
 ACTIONS = {
@@ -24,7 +25,7 @@ ACTIONS = {
     'preview-source-correction': projection.preview,
     'publication-omissions': projection.omissions,
     'source-history': projection.timeline,
-    'publication-coverage': projection.coverage_by_edition,
+    'publication-coverage': coverage.report,
     'browse-source-scope': locator.browse,
     'read-reading-trace': locator.trace_details,
     'replay-reading-trace': locator.replay,
@@ -39,4 +40,35 @@ ACTIONS = {
     'track-recurring-findings': verify.recurring_issues,
 }
 
-REPLAY_ACTIONS = set()
+REPLAY_ACTIONS = {'publication-coverage'}
+
+# Actions that never mutate the durable business state.  They run on deferred
+# WAL snapshots so concurrent readers do not contend for the write lock.
+# Actions that persist an idempotent report (integrity and coverage checks)
+# are intentionally excluded: their first call writes a durable row.
+READONLY_ACTIONS = {
+    'resolve-kiln-fault',
+    'show-kiln-phase-vocabulary',
+    'preview-firing-contexts',
+    'source-rejections',
+    'read-source-line',
+    'delivery-manifest',
+    'preview-source-correction',
+    'publication-omissions',
+    'source-history',
+    'browse-source-scope',
+    'read-reading-trace',
+    'replay-reading-trace',
+    'compare-lookup-window',
+    'open-reading-traces',
+    'read-integrity-report',
+    'compare-integrity-reports',
+    'list-integrity-reports',
+    'track-recurring-findings',
+}
+
+# Actions whose repeated reads can be served entirely from an already
+# persisted result on a read-only snapshot.
+SNAPSHOT_READERS = {
+    'publication-coverage': coverage.stored_report,
+}

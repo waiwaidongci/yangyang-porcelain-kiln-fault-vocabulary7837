@@ -142,20 +142,6 @@ def timeline(db, data):
     return {'id': entity, 'events': events, 'next_after': events[-1]['generation'] if len(rows) > limit else None}
 
 
-def coverage_by_edition(db, data):
-    number = generation(db, data.get('generation'))
-    scope = intake.identifier(data.get('scope'), 'scope')
-    counts = {}
-    current = view(db, number, scope)
-    for row in current:
-        key = row['edition']
-        if key not in counts:
-            counts[key] = {'edition': key, 'active_records': 0, 'source': intake.lookup(db, key)['source']}
-        counts[key]['active_records'] += 1
-    return {'scope': scope, 'generation': number, 'coverage': sorted(counts.values(), key=lambda row: row['edition'])}
-
-
-
 def preview(db, data):
     selected = generation(db, data.get('generation'))
     scope = intake.identifier(data.get('scope'), 'scope')

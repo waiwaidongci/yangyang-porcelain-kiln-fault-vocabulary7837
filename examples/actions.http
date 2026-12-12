@@ -202,3 +202,35 @@ Content-Type: application/json
 {
   "scope": "outbuilding-kiln"
 }
+
+###
+
+# 13. Expected HTTP 200, zone-weighted source coverage of the live publication
+POST {{base}}/v1/actions/publication-coverage
+Content-Type: application/json
+
+{
+  "scope": "outbuilding-kiln"
+}
+
+###
+
+# 14. Expected HTTP 200, same shares and zones with Fahrenheit boundaries
+POST {{base}}/v1/actions/publication-coverage
+Content-Type: application/json
+
+{
+  "scope": "outbuilding-kiln",
+  "boundary_unit": "F"
+}
+
+###
+
+# 15. Expected HTTP 200 with replayed:true on the identical retry, no new report
+POST {{base}}/v1/actions/publication-coverage
+Content-Type: application/json
+Idempotency-Key: kiln-handover-coverage
+
+{
+  "scope": "outbuilding-kiln"
+}

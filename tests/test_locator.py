@@ -42,14 +42,17 @@ class LookupTraceTests(unittest.TestCase):
 
     def test_review_requires_a_report_from_the_current_generation(self):
         play(self.app, self.steps)
+        review = next(step for step in self.steps if step.action == 'review-reading-trace')
         with self.assertRaises(ServiceError) as caught:
-            self.app.dispatch('review-reading-trace', self.steps[-1].data | {'report': 1})
+            self.app.dispatch('review-reading-trace', review.data | {'report': 1})
         self.assertEqual(caught.exception.code, 'review_report_mismatch')
 
     def test_review_queue_excludes_latest_reviewed_trace(self):
-        play(self.app, self.steps[:-1])
+        review_index = next(index for index, step in enumerate(self.steps)
+                            if step.action == 'review-reading-trace')
+        play(self.app, self.steps[:review_index])
         with self.app.storage.connection() as db:
             self.assertTrue(locator.open_traces(db, {'scope': self.scope})['traces'][0]['stale'])
-        self.app.dispatch(self.steps[-1].action, self.steps[-1].data)
+        self.app.dispatch(self.steps[review_index].action, self.steps[review_index].data)
         with self.app.storage.connection() as db:
             self.assertEqual(locator.open_traces(db, {'scope': self.scope})['traces'], [])

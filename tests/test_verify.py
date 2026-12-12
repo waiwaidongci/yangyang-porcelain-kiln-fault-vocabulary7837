@@ -51,7 +51,8 @@ class IntegrityReports(unittest.TestCase):
 
     def test_repair_closure_is_idempotent_after_restart(self):
         play(self.app, self.steps)
-        request = self.steps[-2].data
+        request = [step.data for step in self.steps
+                   if step.action == 'resolve-repair-case'][-1]
         self.assertEqual(self.app.dispatch('resolve-repair-case', request)[0]['status'], 'resolved')
         with self.assertRaises(ServiceError):
             self.app.dispatch('resolve-repair-case', request | {'resolution': 'replace it'})
