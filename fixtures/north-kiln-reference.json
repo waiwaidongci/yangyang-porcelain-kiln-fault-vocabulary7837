@@ -1,0 +1,45 @@
+{
+  "edition": "intake-one",
+  "source": "North kiln tray terminology sheets",
+  "entries": [
+    {
+      "id": "soak-pinholes",
+      "revision": 1,
+      "scope": "outbuilding-kiln",
+      "term": "white pepper",
+      "phase": "soak",
+      "atmosphere": "oxidation",
+      "first_c": "950",
+      "last_c": "1100",
+      "action": "inspect-hold-profile",
+      "meaning": "pinhole",
+      "reference": "North kiln slab 31"
+    },
+    {
+      "id": "soak-specks",
+      "revision": 1,
+      "scope": "outbuilding-kiln",
+      "term": "white pepper",
+      "phase": "soak",
+      "atmosphere": "oxidation",
+      "first_c": "1020",
+      "last_c": "1210",
+      "action": "inspect-clay-preparation",
+      "meaning": "speck",
+      "reference": "North kiln slab 42"
+    },
+    {
+      "id": "reversed-thermal-range",
+      "revision": 1,
+      "scope": "outbuilding-kiln",
+      "term": "white pepper",
+      "phase": "soak",
+      "atmosphere": "oxidation",
+      "first_c": "950",
+      "last_c": "910",
+      "action": "inspect-hold-profile",
+      "meaning": "pinhole",
+      "reference": "North kiln slab 31"
+    }
+  ]
+}

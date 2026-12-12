@@ -1,0 +1,204 @@
+@base = http://127.0.0.1:20001
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/stage-kiln-fault-sheet
+Content-Type: application/json
+
+{
+  "edition": "intake-one",
+  "source": "North kiln tray terminology sheets",
+  "entries": [
+    {
+      "id": "soak-pinholes",
+      "revision": 1,
+      "scope": "outbuilding-kiln",
+      "term": "white pepper",
+      "phase": "soak",
+      "atmosphere": "oxidation",
+      "first_c": "950",
+      "last_c": "1100",
+      "action": "inspect-hold-profile",
+      "meaning": "pinhole",
+      "reference": "North kiln slab 31"
+    },
+    {
+      "id": "soak-specks",
+      "revision": 1,
+      "scope": "outbuilding-kiln",
+      "term": "white pepper",
+      "phase": "soak",
+      "atmosphere": "oxidation",
+      "first_c": "1020",
+      "last_c": "1210",
+      "action": "inspect-clay-preparation",
+      "meaning": "speck",
+      "reference": "North kiln slab 42"
+    },
+    {
+      "id": "reversed-thermal-range",
+      "revision": 1,
+      "scope": "outbuilding-kiln",
+      "term": "white pepper",
+      "phase": "soak",
+      "atmosphere": "oxidation",
+      "first_c": "950",
+      "last_c": "910",
+      "action": "inspect-hold-profile",
+      "meaning": "pinhole",
+      "reference": "North kiln slab 31"
+    }
+  ]
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/source-rejections
+Content-Type: application/json
+
+{
+  "edition": "intake-one"
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/publish-kiln-vocabulary
+Content-Type: application/json
+
+{
+  "edition": "intake-one",
+  "expected_generation": 0
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/resolve-kiln-fault
+Content-Type: application/json
+
+{
+  "scope": "outbuilding-kiln",
+  "term": "white pepper",
+  "phase": "soak",
+  "atmosphere": "oxidation",
+  "temperature": "1050"
+}
+
+###
+
+# 5. Expected HTTP 200
+POST {{base}}/v1/actions/check-firing-clause-overlaps
+Content-Type: application/json
+
+{
+  "scope": "outbuilding-kiln"
+}
+
+###
+
+# 6. Expected HTTP 200
+POST {{base}}/v1/actions/record-kiln-rewrite
+Content-Type: application/json
+
+{
+  "trace": "desk-reference",
+  "query": {
+    "scope": "outbuilding-kiln",
+    "term": "white pepper",
+    "phase": "soak",
+    "atmosphere": "oxidation",
+    "temperature": "1050"
+  }
+}
+
+###
+
+# 7. Expected HTTP 200
+POST {{base}}/v1/actions/open-repair-case
+Content-Type: application/json
+
+{
+  "case": "source-correction",
+  "owner": "records-editor",
+  "report": 1,
+  "note": "Compare the conflicting interval against its source sheet"
+}
+
+###
+
+# 8. Expected HTTP 409
+POST {{base}}/v1/actions/resolve-repair-case
+Content-Type: application/json
+
+{
+  "case": "source-correction",
+  "report": 1,
+  "resolution": "Awaiting revision"
+}
+
+###
+
+# 9. Expected HTTP 200
+POST {{base}}/v1/actions/stage-kiln-fault-sheet
+Content-Type: application/json
+
+{
+  "edition": "intake-two",
+  "source": "North kiln tray terminology sheets correction",
+  "entries": [
+    {
+      "id": "soak-specks",
+      "revision": 2,
+      "scope": "outbuilding-kiln",
+      "term": "white pepper",
+      "phase": "soak",
+      "atmosphere": "oxidation",
+      "first_c": "1100",
+      "last_c": "1210",
+      "action": "inspect-clay-preparation",
+      "meaning": "speck",
+      "reference": "North kiln slab 42"
+    }
+  ]
+}
+
+###
+
+# 10. Expected HTTP 200
+POST {{base}}/v1/actions/preview-source-correction
+Content-Type: application/json
+
+{
+  "edition": "intake-two",
+  "scope": "outbuilding-kiln"
+}
+
+###
+
+# 11. Expected HTTP 200
+POST {{base}}/v1/actions/publish-kiln-vocabulary
+Content-Type: application/json
+
+{
+  "edition": "intake-two",
+  "expected_generation": 1
+}
+
+###
+
+# 12. Expected HTTP 200
+POST {{base}}/v1/actions/check-firing-clause-overlaps
+Content-Type: application/json
+
+{
+  "scope": "outbuilding-kiln"
+}

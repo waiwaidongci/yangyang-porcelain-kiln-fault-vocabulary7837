@@ -1,0 +1,247 @@
+[
+  {
+    "action": "stage-kiln-fault-sheet",
+    "data": {
+      "edition": "intake-one",
+      "source": "North kiln tray terminology sheets",
+      "entries": [
+        {
+          "id": "soak-pinholes",
+          "revision": 1,
+          "scope": "outbuilding-kiln",
+          "term": "white pepper",
+          "phase": "soak",
+          "atmosphere": "oxidation",
+          "first_c": "950",
+          "last_c": "1100",
+          "action": "inspect-hold-profile",
+          "meaning": "pinhole",
+          "reference": "North kiln slab 31"
+        },
+        {
+          "id": "soak-specks",
+          "revision": 1,
+          "scope": "outbuilding-kiln",
+          "term": "white pepper",
+          "phase": "soak",
+          "atmosphere": "oxidation",
+          "first_c": "1020",
+          "last_c": "1210",
+          "action": "inspect-clay-preparation",
+          "meaning": "speck",
+          "reference": "North kiln slab 42"
+        },
+        {
+          "id": "reversed-thermal-range",
+          "revision": 1,
+          "scope": "outbuilding-kiln",
+          "term": "white pepper",
+          "phase": "soak",
+          "atmosphere": "oxidation",
+          "first_c": "950",
+          "last_c": "910",
+          "action": "inspect-hold-profile",
+          "meaning": "pinhole",
+          "reference": "North kiln slab 31"
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 2,
+      "rejected": 1
+    }
+  },
+  {
+    "action": "source-rejections",
+    "data": {
+      "edition": "intake-one"
+    },
+    "expect": {
+      "rejected": 1
+    }
+  },
+  {
+    "action": "publish-kiln-vocabulary",
+    "data": {
+      "edition": "intake-one",
+      "expected_generation": 0
+    },
+    "expect": {
+      "generation": 1,
+      "applied": 2
+    }
+  },
+  {
+    "action": "resolve-kiln-fault",
+    "data": {
+      "scope": "outbuilding-kiln",
+      "term": "white pepper",
+      "phase": "soak",
+      "atmosphere": "oxidation",
+      "temperature": "1050"
+    },
+    "expect": {
+      "outcome": "conflicting_fault_rewrites",
+      "scope": "outbuilding-kiln",
+      "generation": 1
+    }
+  },
+  {
+    "action": "check-firing-clause-overlaps",
+    "data": {
+      "scope": "outbuilding-kiln"
+    },
+    "expect": {
+      "status": "degraded",
+      "violations": 1,
+      "generation": 1
+    }
+  },
+  {
+    "action": "record-kiln-rewrite",
+    "data": {
+      "trace": "desk-reference",
+      "query": {
+        "scope": "outbuilding-kiln",
+        "term": "white pepper",
+        "phase": "soak",
+        "atmosphere": "oxidation",
+        "temperature": "1050"
+      }
+    },
+    "expect": {
+      "outcome": "conflicting_fault_rewrites"
+    }
+  },
+  {
+    "action": "open-repair-case",
+    "data": {
+      "case": "source-correction",
+      "owner": "records-editor",
+      "report": 1,
+      "note": "Compare the conflicting interval against its source sheet"
+    },
+    "expect": {
+      "created": true
+    }
+  },
+  {
+    "action": "resolve-repair-case",
+    "data": {
+      "case": "source-correction",
+      "report": 1,
+      "resolution": "Awaiting revision"
+    },
+    "error": 409
+  },
+  {
+    "action": "stage-kiln-fault-sheet",
+    "data": {
+      "edition": "intake-two",
+      "source": "North kiln tray terminology sheets correction",
+      "entries": [
+        {
+          "id": "soak-specks",
+          "revision": 2,
+          "scope": "outbuilding-kiln",
+          "term": "white pepper",
+          "phase": "soak",
+          "atmosphere": "oxidation",
+          "first_c": "1100",
+          "last_c": "1210",
+          "action": "inspect-clay-preparation",
+          "meaning": "speck",
+          "reference": "North kiln slab 42"
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1,
+      "rejected": 0
+    }
+  },
+  {
+    "action": "preview-source-correction",
+    "data": {
+      "edition": "intake-two",
+      "scope": "outbuilding-kiln"
+    },
+    "expect": {
+      "cleared_locations": [
+        "white pepper/soak/oxidation/1020"
+      ]
+    }
+  },
+  {
+    "action": "publish-kiln-vocabulary",
+    "data": {
+      "edition": "intake-two",
+      "expected_generation": 1
+    },
+    "expect": {
+      "generation": 2,
+      "applied": 1
+    }
+  },
+  {
+    "action": "check-firing-clause-overlaps",
+    "data": {
+      "scope": "outbuilding-kiln"
+    },
+    "expect": {
+      "status": "clear",
+      "violations": 0,
+      "generation": 2
+    }
+  },
+  {
+    "action": "resolve-kiln-fault",
+    "data": {
+      "scope": "outbuilding-kiln",
+      "term": "white pepper",
+      "phase": "soak",
+      "atmosphere": "oxidation",
+      "temperature": "1050"
+    },
+    "expect": {
+      "outcome": "fault_rewrite_confirmed",
+      "scope": "outbuilding-kiln",
+      "generation": 2
+    }
+  },
+  {
+    "action": "replay-reading-trace",
+    "data": {
+      "trace": "desk-reference"
+    },
+    "expect": {
+      "changed": true,
+      "outcome": "fault_rewrite_confirmed"
+    }
+  },
+  {
+    "action": "resolve-repair-case",
+    "data": {
+      "case": "source-correction",
+      "report": 2,
+      "resolution": "New source clears the reported window"
+    },
+    "expect": {
+      "status": "resolved",
+      "report": 2
+    }
+  },
+  {
+    "action": "review-reading-trace",
+    "data": {
+      "trace": "desk-reference",
+      "expected_generation": 2,
+      "examiner": "records-editor",
+      "note": "The latest state was compared with the amended sheet",
+      "report": 2
+    },
+    "expect": {
+      "review_sequence": 1
+    }
+  }
+]
